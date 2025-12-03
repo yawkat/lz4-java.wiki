@@ -2,7 +2,7 @@ To make the transition to the new group ID easier, Sonatype has published a [rel
 
 The artifacts under the `at.yawk.lz4` group ID define [gradle capabilities](https://docs.gradle.org/current/userguide/component_capabilities.html) for `org.lz4`. That means that if you depend on both `at.yawk.lz4` and `org.lz4` in your project (maybe indirectly), gradle will detect a version conflict. This helps preventing an accidental transitive dependency on the old group ID.
 
-Unfortunately, gradle has a bug where a dependency on the relocation pom at `org.lz4:lz4-java:1.8.1` will lead to a conflict even when there is no `at.yawk.lz4` dependency. For that reason, **it is recommended to never depend on `org.lz4:lz4-java:1.8.1`, and always use the new group ID for that release.**
+Unfortunately, gradle has [a bug](https://github.com/gradle/gradle/issues/35916) where a dependency on the relocation pom at `org.lz4:lz4-java:1.8.1` will lead to a conflict even when there is no `at.yawk.lz4` dependency. For that reason, **it is recommended to never depend on `org.lz4:lz4-java:1.8.1`, and always use the new group ID for that release.**
 
 ## For library authors
 
