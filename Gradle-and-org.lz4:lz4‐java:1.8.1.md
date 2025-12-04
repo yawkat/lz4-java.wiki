@@ -35,12 +35,28 @@ Execution failed for task ':compileJava'.
 
 and you cannot change the group ID of the dependency (e.g. because it comes from a transitive dependency), you can use the following snippet to resolve the conflict:
 
+**Kotlin (build.gradle.kts)**
+
 ```kotlin
 configurations.configureEach {
     resolutionStrategy {
         capabilitiesResolution {
             withCapability("org.lz4:lz4-java") {
                 select(candidates.first { (it.id as ModuleComponentIdentifier).group == "at.yawk.lz4" })
+            }
+        }
+    }
+}
+```
+
+**Groovy (build.gradle)**
+
+```kotlin
+configurations.configureEach {
+    resolutionStrategy {
+        capabilitiesResolution {
+            withCapability("org.lz4:lz4-java") {
+                select(candidates.find { ((ModuleComponentIdentifier) it.id).group == "at.yawk.lz4" })
             }
         }
     }
