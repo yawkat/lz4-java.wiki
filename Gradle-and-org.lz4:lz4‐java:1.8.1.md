@@ -51,7 +51,7 @@ configurations.configureEach {
 
 **Groovy (build.gradle)**
 
-```kotlin
+```groovy
 configurations.configureEach {
     resolutionStrategy {
         capabilitiesResolution {
